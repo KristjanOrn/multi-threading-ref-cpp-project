@@ -15,7 +15,7 @@ To build the application run the following from the project root
 
 To run the application after building
 
-    ./build/telemetry-sendir
+    ./build/telemetry-logger vcan0
 
 
 ## Setup a virtual can port for testing with out can hardware
