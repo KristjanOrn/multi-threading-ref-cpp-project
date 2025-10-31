@@ -25,3 +25,4 @@ target_link_libraries(${ProjectName}
 )
 
 add_subdirectory(src/can_bus_thread)
+add_subdirectory(src/app)

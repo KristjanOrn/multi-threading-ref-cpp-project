@@ -1,0 +1,30 @@
+#include <iostream>
+#include <thread>
+#include <atomic>
+#include <chrono>
+#include <csignal>
+#include "app/application.h"
+
+// Initialize running variable to true
+std::atomic<bool> Application::running{true};
+
+Application::Application()
+  : canBus(bus)
+    // mqtt(bus), 
+    //sensor(bus)
+{
+    std::signal(SIGINT, [](int){ running = false;});
+    std::signal(SIGTERM, [](int){ running = false;});
+}
+
+void Application::stop(){
+
+}
+
+void Application::run(){
+    while (running) {
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+    }
+    canBus.stop();
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+}
