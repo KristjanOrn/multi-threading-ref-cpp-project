@@ -8,6 +8,19 @@ Install the required tools to build the application
     sudo apt install ninja-build
     sudo apt install can-tools
 
+Install paho mqtt. Start by fetching all submodules
+
+    git submodule update --init --recursive
+
+cd in to the paho mqtt directory
+
+    cd libs/paho.mqtt.cpp
+
+No build and install mqtt
+
+    cmake -Bbuild -H. -DPAHO_WITH_MQTT_C=ON -DPAHO_BUILD_EXAMPLES=ON
+    sudo cmake --build build/ --target install
+
 To build the application run the following from the project root
 
     cmake . -B build
@@ -16,7 +29,6 @@ To build the application run the following from the project root
 To run the application after building
 
     ./build/telemetry-logger vcan0
-
 
 ## Setup a virtual can port for testing with out can hardware
 
@@ -37,4 +49,5 @@ for example
 It is also possible to send a recorded log of CAN messages to the socket the canplayer command. To play a recording to the virtual can socket use the following command.
 
     canplayer -I utils/output/gps_AIH.log vcan0=can0
+
 
