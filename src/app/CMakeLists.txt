@@ -5,4 +5,6 @@ target_include_directories(${ProjectName} PUBLIC
 
 target_sources(${ProjectName} PRIVATE 
   src/application.cpp
+  src/message_bus.cpp
+  src/message_subscriber.cpp
 )

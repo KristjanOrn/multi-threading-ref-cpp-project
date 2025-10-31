@@ -9,7 +9,7 @@ The `app` module contains the **Application class** and the **messaging system**
 
 The `Application` class serves as the central orchestrator of the system:
 
-- **Thread Ownership**: The Application class owns instances of all worker threads (e.g., `can_bus_thread`, `mqtt_thread`, `sensor_thread`).
+- **Thread Ownership**: The Application class owns instances of all worker threads (e.g., `can_bus_thread`, `mqtt_thread`, `dbg-loggin-thread`, `sensor-thread`, `data-handling-thread`).
 - **Startup and Shutdown**: Threads are created in the Application constructor and automatically joined on shutdown.
 - **Signal Handling**: The Application class handles termination signals (`SIGINT`/`SIGTERM`) for clean shutdown of all threads.
 - **Message Bus**: The Application contains a single instance of `MessageBus` that handles message routing between threads.
