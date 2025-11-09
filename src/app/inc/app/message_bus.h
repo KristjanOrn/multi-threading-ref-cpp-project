@@ -17,7 +17,8 @@
 class MessageBus {
 public:
     std::shared_ptr<Subscriber> subscribe(const std::set<MsgType>& types);
-    void publish(const msg_bus_message& msg);
+    void publish(ThreadID from, MsgType msg_type, const msg_payload_t& data);
+    void publish(ThreadID from, MsgType msg_type);
 
 private:
     std::mutex bus_mtx;

@@ -5,4 +5,5 @@ target_include_directories(${ProjectName} PUBLIC
 
 target_sources(${ProjectName} PRIVATE 
   src/can_bus_thread.cpp
+  src/message_handlers.cpp
 )

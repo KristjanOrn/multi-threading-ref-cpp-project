@@ -13,7 +13,7 @@ public:
 private:
     static std::atomic<bool> running;
     MessageBus bus;
-    can_bus_thread canBus;
+    cbt::can_bus_thread canBus;
     //mqtt_thread mqtt;
     //sensor_thread sensor;
 };

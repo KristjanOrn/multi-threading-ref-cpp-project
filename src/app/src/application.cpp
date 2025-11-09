@@ -24,6 +24,7 @@ void Application::stop(){
 void Application::run(){
     while (running) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
+        // receive watch dog timest from threads here and handle thread watch dog timout by resterting the thread
     }
     canBus.stop();
     std::this_thread::sleep_for(std::chrono::seconds(5));
