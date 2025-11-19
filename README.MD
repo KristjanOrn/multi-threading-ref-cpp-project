@@ -3,10 +3,7 @@
 ## Environment setup
 Install the required tools to build the application
 
-    sudo apt install build-essential
-    sudo apt install cmake
-    sudo apt install ninja-build
-    sudo apt install can-tools
+    sudo apt install git build-essential cmake ninja-build can-utils -y
 
 Install paho mqtt. Start by fetching all submodules
 
