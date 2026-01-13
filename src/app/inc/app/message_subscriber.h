@@ -16,13 +16,13 @@ public:
     Subscriber() = default;
 
     void push(msg_bus_message msg);
-    msg_bus_message wait_and_pop();
+    std::optional<msg_bus_message> wait_and_pop(std::stop_token st);
     std::optional<msg_bus_message> try_pop();
 
 private:
     std::queue<msg_bus_message> queue;
     std::mutex mtx;
-    std::condition_variable cv;
+    std::condition_variable_any cv;
 };
 
 #endif
