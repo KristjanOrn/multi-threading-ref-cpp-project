@@ -5,6 +5,7 @@
 #include <memory>
 #include "app/message_subscriber.h"
 #include "app/message_bus.h"
+#include <atomic>
 
 namespace cbt{
   class can_bus_thread{
@@ -12,21 +13,23 @@ namespace cbt{
       // Variable declerations
       
       // Function declerations
-      can_bus_thread(MessageBus& bus);
+      explicit can_bus_thread(MessageBus& bus, ThreadID thread_id);
+      ~can_bus_thread();
+      void start();
       void stop();
 
 
     private:
       // Variable declerations
-      std::thread can_thread;
-      bool running;
+      std::jthread thread_;
       MessageBus& bus;
       std::shared_ptr<Subscriber> sub;
+      int can_sockek;
+      ThreadID this_thread_id;
 
       // Function declerations
-      void join_thread();
       void can_bus_message_handler();
-      void main();
+      void main(std::stop_token st);
       void message_bus_test(); 
   };
 }

@@ -18,10 +18,17 @@ void Subscriber::push(msg_bus_message msg) {
     cv.notify_one();
 }
 
-msg_bus_message Subscriber::wait_and_pop() {
+std::optional<msg_bus_message> Subscriber::wait_and_pop(std::stop_token st) {
     std::unique_lock<std::mutex> lock(mtx);
-    cv.wait(lock, [this]{ return !queue.empty(); });
-    msg_bus_message msg = std::move(queue.front());
+
+    cv.wait(lock, st, [&] {
+        return st.stop_requested() || !queue.empty();
+    });
+
+    if (st.stop_requested() && queue.empty())
+        return std::nullopt;
+
+    auto msg = std::move(queue.front());
     queue.pop();
     return msg;
 }

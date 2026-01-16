@@ -10,6 +10,13 @@ find_package(PahoMqttCpp REQUIRED)
 
 add_executable(${ProjectName})
 
+# Require C++20 for this target
+target_compile_features(${ProjectName} PRIVATE cxx_std_20)
+
+# Enforce it (no fallback)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 target_sources(${ProjectName}
   PRIVATE
     src/main.cpp 

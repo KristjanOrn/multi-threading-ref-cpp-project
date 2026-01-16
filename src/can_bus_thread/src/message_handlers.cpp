@@ -1,5 +1,6 @@
 #include <iostream>
 #include "can_bus_thread/message_handlers.h"
+#include "app/message_types.h"
 
 namespace cbt{ // can bus thread namespace
 
