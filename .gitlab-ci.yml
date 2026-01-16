@@ -1,0 +1,23 @@
+stages:          # List of stages for jobs, and their order of execution
+  - build
+
+
+build-job:       # This job runs in the build stage, which runs first.
+  stage: build
+  image: ubuntu:24.04
+  script:
+    - echo "Seting up dependencies"
+    - apt update
+    - apt install git build-essential cmake ninja-build can-utils libssl-dev -y
+    - git submodule update --init --recursive
+    - pwd
+    - cd libs/paho.mqtt.cpp
+    - cmake -Bbuild -H. -DPAHO_WITH_MQTT_C=ON -DPAHO_BUILD_EXAMPLES=ON
+    - cmake --build build/ --target install
+    - cd ../..
+    - pwd
+    - echo "Compiling the code..."
+    - cmake . -B build
+    - cmake --build build
+    - echo "Compile complete."
+
