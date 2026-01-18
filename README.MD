@@ -1,4 +1,4 @@
-# Telemetry Sendir
+# C++ multi threading referance project
 
 ## Environment setup
 Install the required tools to build the application
